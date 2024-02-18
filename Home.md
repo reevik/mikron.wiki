@@ -80,3 +80,5 @@ If there is a property-file in the classpath with the name "net.reevik.example.C
 ```
 config.temp=42
 ```
+
+The value "42" will be set to the temperature field. 
