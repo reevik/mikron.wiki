@@ -61,6 +61,8 @@ Only concrete classes can be declared as managed.
 Managed objects may require externalized configurations, e.g., in property files. You can create property files containing configurations for the manage instances, which can be injected into "Configurable" class fields: 
 
 ```java
+package net.reevik.example;
+
 @Managed
 public class ConfigurableManagedObject {
 
@@ -71,4 +73,10 @@ public class ConfigurableManagedObject {
     return temperature;
   }
 }
+```
+
+If there is a property-file in the classpath with the name "net.reevik.example.ConfigurableManagedObject.properties": 
+
+```
+config.temp=42
 ```
