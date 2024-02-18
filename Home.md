@@ -19,3 +19,18 @@ By using @ManagedApplication, we declare Mikron applications. The annotation tak
 public class MainApplication {
 }
 ```
+
+## Application Context
+
+Mikron applications must create Mikron context, where managed instances reside. 
+
+```java
+  public static void main(String[] args) {
+    Optional<AnnotatedManagedClass> instance;
+    try (MikronContext context = MikronContext.init(AnnotatedManagedClass.class)) {
+      instance = context.getInstance(AnnotatedManagedClass.class.getName());
+    } catch (Exception e) {
+      throw new RuntimeException(e);
+    }
+  }
+```
