@@ -55,3 +55,7 @@ Whenever the MikronContext detects the managed objects, it creates a new instanc
 You can use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
 
 Only concrete classes can be declared as managed.
+
+### Configuration Management for Managed Objects
+
+Managed objects may require externalized configurations, e.g., in property files. 
