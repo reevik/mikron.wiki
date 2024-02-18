@@ -81,4 +81,4 @@ If there is a property-file in the classpath with the name "net.reevik.example.C
 config.temp=42
 ```
 
-The value "42" will be set to the temperature field. 
+The value "42" will be set to the temperature field. The name of the property-file must consist of the package and the class name, e.g.,  `<package name>.<class name>.properties`.
