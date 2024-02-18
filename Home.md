@@ -1,1 +1,1 @@
-Welcome to the mikron wiki!
+Mikron is a minimalistic IoC container for dependency injection and externalized configuration management for Java. It allows you to harness the convenience of dependency injection and configuration management. Mikron applications comprise a Mikron context during the start-up, where managed instances reside. A managed instance is an object of which life-cycle is under the control of the Mikron context.
