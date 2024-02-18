@@ -12,7 +12,7 @@ To start using Mikron, you can add the Maven dependency into your project:
 
 ## Mikron Application
 
-By using @ManagedApplication, we declare Mikron applications.
+By using @ManagedApplication, we declare Mikron applications. The annotation takes a list of packages as parameter, in which the managed instances need to be scanned:
 
 ```java
 @ManagedApplication(packages = {"your.package.to.scan"})
