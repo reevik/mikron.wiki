@@ -49,3 +49,5 @@ public class ManagedObject {
   private ManagedDependency managedDependency;
 }
 ```
+
+Whenever the MikronContext detects the ManagedObject, it creates a new instance by calling the default constructor. The managed object must be within one of the packages, which are declared in @ManagedApplication. Otherwise, the managed object will be out of scope. 
