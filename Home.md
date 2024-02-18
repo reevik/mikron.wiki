@@ -58,4 +58,17 @@ Only concrete classes can be declared as managed.
 
 ### Configuration Management for Managed Objects
 
-Managed objects may require externalized configurations, e.g., in property files. 
+Managed objects may require externalized configurations, e.g., in property files. You can create property files containing configurations for the manage instances, which can be injected into "Configurable" class fields: 
+
+```java
+@Managed
+public class ConfigurableManagedObject {
+
+  @Configurable(name = "config.temp")
+  private Integer temperature;
+
+  public Integer getTemperature() {
+    return temperature;
+  }
+}
+```
