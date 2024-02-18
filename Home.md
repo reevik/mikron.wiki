@@ -22,7 +22,7 @@ public class MainApplication {
 
 ## Application Context
 
-Mikron applications must create Mikron context, where managed instances reside. 
+Mikron applications must create Mikron context, where managed instances reside. Mikron context scans the packages, which are declared in Mikron application, for managed instances: 
 
 ```java
   public static void main(String[] args) {
@@ -34,3 +34,5 @@ Mikron applications must create Mikron context, where managed instances reside.
     }
   }
 ```
+
+The context controls the managed instance's life-cycle. 
