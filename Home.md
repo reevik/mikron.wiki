@@ -35,4 +35,4 @@ Mikron applications must create Mikron context, where managed instances reside. 
   }
 ```
 
-The context controls the managed instance's life-cycle. It scans for managed instances, creates, initializes and destroys them. 
+The context controls the managed instance's life-cycle. It scans for managed instances, creates, initializes and destroys them. As you may notice, the MikronContext is AutoCloseable. When the context gets closed, the managed instances will be destroyed. 
