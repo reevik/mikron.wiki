@@ -52,4 +52,4 @@ public class ManagedObject {
 
 Whenever the MikronContext detects the ManagedObject, it creates a new instance by calling the default constructor. The managed object must be within one of the packages, which are declared in @ManagedApplication. Otherwise, the managed object will be out of scope. 
 
-You can use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. 
+You can use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
