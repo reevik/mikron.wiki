@@ -35,4 +35,4 @@ Mikron applications must create Mikron context, where managed instances reside. 
   }
 ```
 
-The context controls the managed instance's life-cycle. 
+The context controls the managed instance's life-cycle. It scans for managed instances, creates, initializes and destroys them. 
