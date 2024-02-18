@@ -6,6 +6,16 @@ To start using Mikron, you can add the Maven dependency into your project:
   <dependency>  
     <groupId>net.reevik</groupId>  
     <artifactId>mikron</artifactId>  
-    <version>0.3.3</version>  
+    <version>${latest}</version>  
   </dependency>  
+```
+
+## Mikron Application
+
+By using @ManagedApplication, we declare Mikron applications.
+
+```java
+@ManagedApplication(packages = {"your.package.to.scan"})
+public class MainApplication {
+}
 ```
