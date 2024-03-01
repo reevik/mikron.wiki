@@ -20,7 +20,7 @@ public class MainApplication {
 }
 ```
 
-You should either set the exact package name where the managed instances will be looked up, the scan is not recursive, but you can use "*" wildcard to initiate a recursive search, e.g., "net.reevik.foo.*".
+You should either set the exact package name where the managed instances will be looked up, the scan is not recursive, but you can use "\*" wildcard to initiate a recursive search, e.g., "net.reevik.foo.\*".
 
 
 ## Application Context
