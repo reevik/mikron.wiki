@@ -20,6 +20,9 @@ public class MainApplication {
 }
 ```
 
+You should either set the exact package name where the managed instances will be looked up, the scan is not recursive, but you can use "*" wildcard to initiate a recursive search, e.g., "net.reevik.foo.*".
+
+
 ## Application Context
 
 Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up:
