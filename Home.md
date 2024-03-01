@@ -42,7 +42,7 @@ The context controls the managed object's life-cycle, i.e., it creates, initiali
 
 ## Managed Objects
 
-Managed instances are declared by using @Managed annotation. By doing so, you make them targets for the scan process of the Mikron context. Let's take a look at the following example:
+Managed instances are declared by using @Managed annotation. By doing so, you make them targets for the scan process. Let's take a look at the following example:
 
 ```java
 @Managed
@@ -53,7 +53,7 @@ public class ManagedObject {
 }
 ```
 
-Whenever the MikronContext detects the managed objects, it creates a new instance by calling the default constructor. The managed object must be within one of the packages, which are declared in @ManagedApplication. Otherwise, the managed object will be out of scope. 
+Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in @ManagedApplication. 
 
 You can use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
 
