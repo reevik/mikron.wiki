@@ -22,7 +22,7 @@ public class MainApplication {
 
 ## Application Context
 
-Mikron applications must create Mikron context, where managed instances reside. Mikron context scans the packages, which are declared in Mikron application, for managed instances: 
+Mikron applications must instantiate Mikron context first where managed instances reside. The context scans through the packages for managed objects on start-up:
 
 ```java
   public static void main(String[] args) {
@@ -35,7 +35,7 @@ Mikron applications must create Mikron context, where managed instances reside. 
   }
 ```
 
-The context controls the managed instance's life-cycle. It scans for managed instances, creates, initializes and destroys them. As you may notice, the MikronContext is AutoCloseable. When the context gets closed, the managed instances will be destroyed. 
+The context controls the managed object's life-cycle, i.e., it creates, initializes and finally destroys them. As you may notice, the MikronContext is AutoCloseable. When the context gets closed, the managed instances will be destroyed. 
 
 ## Managed Objects
 
