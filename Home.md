@@ -42,7 +42,7 @@ The context controls the managed object's life-cycle, i.e., it creates, initiali
 
 ## Managed Objects
 
-Managed instances are declared by using @Managed annotation on classes. By doing so, you make them candidates for the scan process. Let's take a look at the following example:
+Managed instances are declared by using @Managed annotation on classes. By doing so, you make them candidates for the managed object scanner. Let's take a look at the following example:
 
 ```java
 @Managed
