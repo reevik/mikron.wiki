@@ -25,7 +25,7 @@ You should either set the exact package name where the managed instances will be
 
 ## Application Context
 
-Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up, which are declared in the @ManagedApplication. The factory method, MikronContext#init() must take the class file, which is annotated with @ManagedApplication, as a parameter so that it can access the package list:
+Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up, which are declared in the @ManagedApplication. The factory method, [MikronContext#init()](https://reevik.github.io/mikron/net/reevik/mikron/ioc/MikronContext.html#init(java.lang.Class)) must take the class file, which is annotated with @ManagedApplication, as a parameter so that it can access the package list:
 
 ```java
   public static void main(String[] args) {
@@ -38,7 +38,7 @@ Mikron applications must instantiate Mikron context, that is the IoC container, 
   }
 ```
 
-The context controls the managed object's life-cycle, i.e., it creates, initializes and eventually destroys them. As you may notice, the MikronContext implements AutoCloseable interface. If the IoC container gets closed, the managed instances will be destroyed. You can also access managed objects by calling MikronContext#getInstance().
+The context controls the managed object's life-cycle, i.e., it creates, initializes and eventually destroys them. As you may notice, the MikronContext implements AutoCloseable interface. If the IoC container gets closed, the managed instances will be destroyed. You can also access managed objects by calling [MikronContext#getInstance()](https://reevik.github.io/mikron/net/reevik/mikron/ioc/MikronContext.html#getInstance(java.lang.String)).
 
 ## Managed Objects
 
