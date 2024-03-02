@@ -53,7 +53,22 @@ public class ManagedObject {
 }
 ```
 
-Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in @ManagedApplication. 
+Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in @ManagedApplication. You can also utilize the constructor injection and define your constructor with parameters annotated with @Wire annotation:
+
+```
+@Managed
+public record Foo(Bar bar) {
+
+  @Prefer
+  public ConstructorInjected1(@Wire Bar bar) {
+    this.bar = bar;
+  }
+}
+
+```
+
+To eliminate confusion, you must mark the constructor with @Prefer, which is to be called by the context during object creation. 
+
 
 You can use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
 
