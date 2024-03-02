@@ -25,7 +25,7 @@ You should either set the exact package name where the managed instances will be
 
 ## Application Context
 
-Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up:
+Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up, which are declared in the @ManagedApplication. The factory method, MikronContext#init() must take the class file, which is annotated with @ManagedApplication, as a parameter so that it can access the package list:
 
 ```java
   public static void main(String[] args) {
