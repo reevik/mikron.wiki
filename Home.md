@@ -55,7 +55,7 @@ public class ManagedObject {
 
 Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in @ManagedApplication. You can also utilize the constructor injection and define your constructor with parameters annotated with @Wire annotation:
 
-```
+```java
 @Managed
 public record Foo(Bar bar) {
 
