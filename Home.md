@@ -12,7 +12,7 @@ To start using Mikron, you can add the Maven dependency into your project:
 
 ## Mikron Application
 
-By using @ManagedApplication, we declare Mikron applications. The annotation takes a list of packages as parameter, in which the managed instances need to be scanned:
+By using @ManagedApplication on the classes which contains the main method, we declare a Mikron application. The annotation takes a list of Java packages as parameter, where managed instances are to be scanned by the IoC container:
 
 ```java
 @ManagedApplication(packages = {"your.package.to.scan"})
@@ -30,7 +30,7 @@ Mikron applications must instantiate Mikron context, that is the IoC container, 
 ```java
   public static void main(String[] args) {
     Optional<AnnotatedManagedClass> instance;
-    try (MikronContext context = MikronContext.init(AnnotatedManagedClass.class)) {
+    try (MikronContext context = MikronContext.init(MainApplication.class)) {
       instance = context.getInstance(AnnotatedManagedClass.class.getName());
     } catch (Exception e) {
       throw new RuntimeException(e);
