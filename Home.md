@@ -66,6 +66,8 @@ Managed objects may require externalized configurations, e.g., in property files
 ```java
 package net.reevik.example;
 
+// imports statements
+
 @Managed
 public class ConfigurableManagedObject {
 
@@ -78,7 +80,7 @@ public class ConfigurableManagedObject {
 }
 ```
 
-If there is a property-file in the classpath with the name "net.reevik.example.ConfigurableManagedObject.properties": 
+If there is a property-file in the classpath with the name "**net.reevik.example.ConfigurableManagedObject.properties**" containing the configuration property,
 
 ```
 config.temp=42
