@@ -60,17 +60,14 @@ Whenever the MikronContext detects a managed object definitions, it creates a ne
 public record Foo(Bar bar) {
 
   @Prefer
-  public ConstructorInjected1(@Wire Bar bar) {
+  public Foo(@Wire Bar bar) {
     this.bar = bar;
   }
 }
 
 ```
 
-To eliminate confusion, you must mark the constructor with @Prefer, which is to be called by the context during object creation. 
-
-
-You can use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
+To eliminate confusion, you must mark the constructor with @Prefer, which is to be called by the context during object creation. As you can see, the constructor parameters are marked with @Wire annotations. The IoC container will inject managed objects while creating a new instance. You can also use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
 
 Only concrete classes can be declared as managed.
 
