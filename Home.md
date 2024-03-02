@@ -42,7 +42,7 @@ The context controls the managed object's life-cycle, i.e., it creates, initiali
 
 ## Managed Objects
 
-Managed instances are declared by using @Managed annotation. By doing so, you make them targets for the scan process. Let's take a look at the following example:
+Managed instances are declared by using @Managed annotation on classes. By doing so, you make them candidates for the scan process. Let's take a look at the following example:
 
 ```java
 @Managed
@@ -85,3 +85,5 @@ config.temp=42
 ```
 
 The value "42" will be set to the temperature field. The name of the property-file must consist of the package and the class name, e.g.,  `<package name>.<class name>.properties`.
+
+### List of Mikron Annotations
