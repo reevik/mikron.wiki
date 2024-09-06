@@ -1,4 +1,4 @@
-Mikron is a minimalistic general purpose IoC container for dependency injection and externalized configuration management for Java. The framework allows you to harness the convenience of dependency injection and configuration management. Mikron enabled applications to instantiate an IoC container at start-up. Managed objects reside in the IoC container and wired together by dependency injection. To create a managed instance, you must first declare it by annotating classes with the @Managed annotation, whose instance the life-cycle is under the control of the container. 
+Mikron is a minimalistic general purpose IoC container for dependency injection and externalized configuration management for Java. The framework allows you to harness the convenience of dependency injection and configuration management. Mikron enabled applications to instantiate an IoC container at start-up. Managed objects reside in the IoC container and wired together by dependency injection. To create a managed instance, you must first declare it by annotating classes with the [@Managed](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Managed.html) annotation, whose instance the life-cycle is under the control of the container. 
 
 To start using Mikron, you can add the Maven dependency into your project:
 
@@ -12,7 +12,7 @@ To start using Mikron, you can add the Maven dependency into your project:
 
 ## Mikron Application
 
-By using @ManagedApplication on the classes which contains the main method, we declare a Mikron application. The annotation takes a list of Java packages as parameter, where managed instances are to be scanned by the IoC container:
+By using [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html) on the classes which contains the main method, we declare a Mikron application. The annotation takes a list of Java packages as parameter, where managed instances are to be scanned by the IoC container:
 
 ```java
 @ManagedApplication(packages = {"your.package.to.scan"})
@@ -25,7 +25,7 @@ You should either set the exact package name where the managed instances will be
 
 ## Application Context
 
-Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up, which are declared in the @ManagedApplication. The factory method, [MikronContext#init()](https://reevik.github.io/mikron/net/reevik/mikron/ioc/MikronContext.html#init(java.lang.Class)) must take the class file, which is annotated with @ManagedApplication, as a parameter so that it can access the package list:
+Mikron applications must instantiate Mikron context, that is the IoC container, where managed instances reside. The context scans through the packages for managed objects on start-up, which are declared in the [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html). The factory method, [MikronContext#init()](https://reevik.github.io/mikron/net/reevik/mikron/ioc/MikronContext.html#init(java.lang.Class)) must take the class file, which is annotated with [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html), as a parameter so that it can access the package list:
 
 ```java
   public static void main(String[] args) {
@@ -53,7 +53,7 @@ public class ManagedObject {
 }
 ```
 
-Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in @ManagedApplication. You can also utilize the constructor injection and define your constructor with parameters annotated with @Wire annotation:
+Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html). You can also utilize the constructor injection and define your constructor with parameters annotated with @Wire annotation:
 
 ```java
 @Managed
