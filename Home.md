@@ -118,4 +118,4 @@ public class ExtensionBindingTest {
   }
 }
 ```
-To enable the mikron in a unit test, you must use [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html) and the packages as parameter, which need to be scanned, and [ManagedTest](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedTest.html) to activate the unit test extension.
+To enable the mikron in a unit test, you must use [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html) and the packages as parameter, which need to be scanned, and [@ManagedTest](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedTest.html) to activate the unit test extension.
