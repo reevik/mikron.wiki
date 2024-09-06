@@ -67,7 +67,7 @@ public record Foo(Bar bar) {
 
 ```
 
-To eliminate confusion, you must mark the constructor with [@Prefer](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Prefer.html), which is to be called by the context during object creation. As you can see, the constructor parameters are marked with [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotations. The IoC container will inject managed objects while creating a new instance. You can also use [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
+If multiple constructors are defined, to eliminate confusion, you must mark the constructor with [@Prefer](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Prefer.html), which is to be called by the context during object creation. As you can see, the constructor parameters are marked with [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotations. The IoC container will inject managed objects while creating a new instance. You can also use [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
 
 Only concrete classes can be declared as managed. You can define injection points on abstract classes though, but abstract classes themselves may not be managed instances, rather the concrete classes implementing the abstract ones. 
 
