@@ -71,7 +71,7 @@ If multiple constructors are defined, to eliminate confusion, you must mark the 
 
 Only concrete classes can be declared as managed. You can define injection points on abstract classes though, but abstract classes themselves may not be managed instances, rather the concrete classes implementing the abstract ones. 
 
-### Configuration Management for Managed Objects
+## Configuration Management for Managed Objects
 
 Managed objects may require externalized configurations, e.g., in property files. You can create property files containing configurations for the manage instances, which can be injected into "Configurable" class fields: 
 
