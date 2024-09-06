@@ -100,7 +100,7 @@ config.temp=42
 
 The value "42" will be set to the temperature field. The name of the property-file must consist of the package and the class name, e.g.,  `<package name>.<class name>.properties`.
 
-### Testing with Mikron
+## Testing with Mikron
 
 You can also use the IoC container in your unit and integration tests:
 
