@@ -42,7 +42,7 @@ The context controls the managed object's life-cycle, i.e., it creates, initiali
 
 ## Managed Objects
 
-Managed instances are declared by using @Managed annotation on classes. By doing so, you make them candidates for the managed object scanner. Let's take a look at the following example:
+Managed instances are declared by using [@Managed](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Managed.html) annotation on classes. By doing so, you make them candidates for the managed object scanner. Let's take a look at the following example:
 
 ```java
 @Managed
@@ -53,7 +53,7 @@ public class ManagedObject {
 }
 ```
 
-Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html). You can also utilize the constructor injection and define your constructor with parameters annotated with @Wire annotation:
+Whenever the MikronContext detects a managed object definitions, it creates a new instance by calling the default constructor by default. The managed object must be within one of the packages, which are declared in [@ManagedApplication](https://reevik.github.io/mikron/net/reevik/mikron/annotation/ManagedApplication.html). You can also utilize the constructor injection and define your constructor with parameters annotated with [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotation:
 
 ```java
 @Managed
@@ -67,7 +67,7 @@ public record Foo(Bar bar) {
 
 ```
 
-To eliminate confusion, you must mark the constructor with @Prefer, which is to be called by the context during object creation. As you can see, the constructor parameters are marked with @Wire annotations. The IoC container will inject managed objects while creating a new instance. You can also use @Wire annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
+To eliminate confusion, you must mark the constructor with @Prefer, which is to be called by the context during object creation. As you can see, the constructor parameters are marked with [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotations. The IoC container will inject managed objects while creating a new instance. You can also use [@Wire](https://reevik.github.io/mikron/net/reevik/mikron/annotation/Wire.html) annotation to declare dependency injection points on class fields, where others managed objects get injected. If the dependency cannot be found or out of the scope, the field remains `null`. 
 
 Only concrete classes can be declared as managed. You can define injection points on abstract classes though, but abstract classes themselves may not be managed instances, rather the concrete classes implementing the abstract ones. 
 
