@@ -71,6 +71,27 @@ If multiple constructors are defined, to eliminate confusion, you must mark the 
 
 Only concrete classes can be declared as managed. You can define injection points on abstract classes though, but abstract classes themselves may not be managed instances, rather the concrete classes implementing the abstract ones. 
 
+### Static vs. Dynamic Binding
+
+Managed objects can be wired into the injection points either by static or dynamic wiring. If otherwise not declared, @Wire annotation creates a static binding between the objects. In other words, the dependency injection happens once the dependency graph first created. If the class field is accessed, the same wired object will be returned. 
+
+Dynamic wiring happens every time the injection point is accessed. The wiring point returns a brand-new instance:
+
+```java
+@Managed
+public class ManagedInstance {
+
+  @Dynamic
+  @Wire(name = "ManagedDependency")
+  private IDynamicManagedDependency dynamicDependency;
+
+  @Wire(name = "ManagedDependency")
+  private IDynamicManagedDependency staticDependency;
+
+}
+```
+
+
 ## Configuration Management for Managed Objects
 
 Managed objects may require externalized configurations, e.g., in property files. You can create property files containing configurations for the manage instances, which can be injected into "Configurable" class fields: 
