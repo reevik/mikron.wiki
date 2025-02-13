@@ -91,7 +91,19 @@ public class ManagedInstance {
 }
 ```
 
-Mikron activates dynamic-proxies under the hood, to proxy the dependency access by using a factory, which instantiates new object instances. Therefore, it is required to use interfaces on the injection point. 
+Mikron activates dynamic-proxies under the hood, to proxy the dependency access by using a factory, which instantiates new object instances. Therefore, it is required to use interfaces on the injection point. Since multiple types may implement the same interface, it is also important to use qualifiers in @Wire annotation and named managed instances:
+
+```java
+@Managed(name = "ManagedDependency")
+public class DynamicManagedDependency implements IDynamicManagedDependency {
+
+  @Override
+  public IDynamicManagedDependency execute() {
+    return this;
+  }
+}
+
+```
  
 ## Configuration Management for Managed Objects
 
