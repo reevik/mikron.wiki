@@ -91,7 +91,8 @@ public class ManagedInstance {
 }
 ```
 
-
+Mikron activates dynamic-proxies under the hood, to proxy the dependency access by using a factory, which instantiates new object instances. Therefore, it is required to use interfaces on the injection point. 
+ 
 ## Configuration Management for Managed Objects
 
 Managed objects may require externalized configurations, e.g., in property files. You can create property files containing configurations for the manage instances, which can be injected into "Configurable" class fields: 
